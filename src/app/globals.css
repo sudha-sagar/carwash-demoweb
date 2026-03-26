@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0B1120;
+  --foreground: #E0E3E8;
+}
+
+/* ===== BASE STYLES ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00D4FF 0%, #0090CC 100%);
+  border-radius: 3px;
+}
+
+/* ===== GLASS CARD ===== */
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/10;
+    background: rgba(11, 17, 32, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-card-solid {
+    @apply relative overflow-hidden rounded-2xl border border-white/10;
+    background: rgba(11, 17, 32, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+/* ===== RIPPLE BUTTON ===== */
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-btn .ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0, 212, 255, 0.4);
+  animation: ripple-expand 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple-expand {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.6;
+  }
+  100% {
+    width: 500px;
+    height: 500px;
+    opacity: 0;
+    margin-top: -250px;
+    margin-left: -250px;
+  }
+}
+
+/* ===== CONVEYOR SCROLL ===== */
+.conveyor-track {
+  display: flex;
+  animation: conveyor-scroll 30s linear infinite;
+}
+
+.conveyor-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes conveyor-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== WATER DROPLET PARTICLES ===== */
+.water-droplet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.8), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ===== LUSTRE SLIDER ===== */
+.lustre-handle {
+  cursor: ew-resize;
+  background: linear-gradient(180deg, #C0C5CE, #E0E3E8, #C0C5CE);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.2);
+}
+
+/* ===== LIQUID FILL BG ===== */
+.liquid-fill-bg {
+  background: linear-gradient(
+    0deg,
+    rgba(0, 212, 255, 0.15) 0%,
+    rgba(0, 180, 255, 0.08) 50%,
+    transparent 100%
+  );
+  transition: height 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: #ffffff;
+}
